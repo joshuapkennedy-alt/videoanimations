@@ -65,6 +65,7 @@ The optional PNG is the card's final state, rendered losslessly (not grabbed fro
 | Mostly white (pie, white vs red grapes) | `cards/pie.html` | `cards/pie_wide.html` | 4.5 s (135 frames) |
 | Newsletter end card (A: 16:9 /yt, B: 9:16 /yt, C: 9:16 /ig + "link in bio", D: 16:9 /ig; no fade-out) | `cards/endcard_b.html`, `cards/endcard_c.html` | `cards/endcard_a_wide.html`, `cards/endcard_d_wide.html` | 6.3 s (189 frames) |
 | New video out now on YouTube (burgundy play button, "VINE TO TABLE", no fade-out; optional title via `window.NV = { title }`) | `cards/newvideo.html` | `cards/newvideo_wide.html` | 5 s (150 frames) |
+| New video, "Too far north?" (same card with the title) | `cards/newvideo_toofarnorth.html` | `cards/newvideo_toofarnorth_wide.html` | 5 s (150 frames) |
 
 Examples:
 
