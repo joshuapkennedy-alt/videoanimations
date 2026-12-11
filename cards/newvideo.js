@@ -1,9 +1,10 @@
 // "New video out now on YouTube" promo, 5 s, no fade-out (the cut ends it). Reads window.WIDE and optional
-// window.NV = { title } (the video's title, shown in quotes under the headline).
+// window.NV = { title, noSub } (the video's title, shown in quotes under the headline; noSub drops "Out now on YouTube"
+// and moves the title up into its place).
 // 16:9 centred; 9:16 centred on x 510 (120+ px clear on the right), everything between 15% and 75% of the height.
 const WIDE = !!window.WIDE, SW = WIDE ? 1920 : 1080, SH = WIDE ? 1080 : 1920;
 stage.style.width = SW + 'px'; stage.style.height = SH + 'px';
-const { title } = window.NV || {}, BURG = '#6B2737', NS = 'http://www.w3.org/2000/svg';
+const { title, noSub } = window.NV || {}, BURG = '#6B2737', NS = 'http://www.w3.org/2000/svg';
 const CX = WIDE ? SW / 2 : 510, W = WIDE ? 1600 : 900;
 const backOut = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -32,7 +33,8 @@ const h1 = text(CX, Y.h1, W, 'New video', { font: `700 ${WIDE ? 120 : 124}px PF`
 const sub = text(CX, Y.sub, W, `<span style="position:relative;display:inline-block">Out now on YouTube<span class="ul" style="position:absolute;left:0;right:0;bottom:-8px;height:3px;background:${C.gold};transform-origin:left;transform:scaleX(0)"></span></span>`,
   { font: `500 ${WIDE ? 46 : 48}px Inter`, color: BURG, lineHeight: '1.2' });
 const ul = sub.querySelector('.ul');
-const ttl = title ? text(CX, Y.title, W, `“${title}”`, { font: `italic 400 ${WIDE ? 44 : 46}px PFI`, color: 'rgba(40, 29, 22, 0.8)', lineHeight: '1.3' }) : null;
+if (noSub) sub.remove();
+const ttl = title ? text(CX, noSub ? Y.sub - 6 : Y.title, W, `“${title}”`, { font: `italic 400 ${WIDE ? 44 : 46}px PFI`, color: 'rgba(40, 29, 22, 0.8)', lineHeight: '1.3' }) : null;
 
 // ---- timeline ----
 anims.push(t => {
@@ -49,5 +51,5 @@ anims.push(t => {
   ring.style.opacity = r > 0 && r < 1 ? (1 - r) * 0.6 : 0;
   ul.style.transform = `scaleX(${ease(seg(t, 1.25, 1.85))})`;
 });
-fadeIn(head, 0.45, 0.5); fadeIn(h1, 0.55, 0.6, 18); fadeIn(sub, 0.95, 0.5); if (ttl) fadeIn(ttl, 1.35, 0.5);
+fadeIn(head, 0.45, 0.5); fadeIn(h1, 0.55, 0.6, 18); if (!noSub) fadeIn(sub, 0.95, 0.5); if (ttl) fadeIn(ttl, noSub ? 0.95 : 1.35, 0.5);
 render(0);
